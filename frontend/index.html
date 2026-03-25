@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthGuard AI | Real-Time Fake News Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> TruthGuard <span>AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#analyzer" class="active">Analyzer</a></li>
+            <li><a href="#recent-news">Live News</a></li>
+            <li><a href="#history">History</a></li>
+        </ul>
+        <a href="admin.html" class="btn" style="background:transparent; color:var(--text-muted); margin-right:-10px;"><i class="fa-solid fa-chart-line"></i> Admin</a>
+        <button id="export-pdf-btn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Export Report</button>
+    </nav>
+
+    <main class="container">
+        <section class="hero text-center">
+            <h1 class="gradient-text">Detect Truth. Stop Misinformation.</h1>
+            <p>Powered by Advanced AI and Real-time Fact-Checking.</p>
+        </section>
+
+        <section id="analyzer" class="analyzer-section glass">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="text">Text Analysis</button>
+                <button class="tab-btn" data-tab="url">URL Analysis</button>
+            </div>
+            
+            <div class="input-container">
+                <textarea id="text-input" class="input-field" placeholder="Paste news article text here..."></textarea>
+                <input type="url" id="url-input" class="input-field hidden" placeholder="Paste article URL here (e.g., https://news.com/article)">
+            </div>
+            
+            <button id="analyze-btn" class="btn btn-primary btn-large">
+                <i class="fa-solid fa-microchip"></i> Analyze Now
+            </button>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing with AI...</p>
+            </div>
+
+            <!-- Result Box -->
+            <div id="result-box" class="result-box hidden">
+                <div class="result-header">
+                    <h2>Analysis Result</h2>
+                    <span id="verdict-badge" class="badge badge-risk">High Risk</span>
+                </div>
+                
+                <div class="prediction-info">
+                    <h3 id="prediction-text" class="prediction-fake">Likely Fake</h3>
+                    <div class="confidence-container">
+                        <div class="confidence-label">
+                            <span>Confidence Score</span>
+                            <span id="confidence-percentage">91%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="confidence-fill" class="progress-fill fill-red" style="width: 91%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explanation-box">
+                    <h4><i class="fa-solid fa-circle-info"></i> Explanation</h4>
+                    <p id="explanation-text">Similar claims marked false by verified sources.</p>
+                    
+                    <div id="suspicious-words-container" class="hidden" style="margin-top: 1rem;">
+                        <strong><i class="fa-solid fa-eye"></i> Explainable AI:</strong> The model flagged these suspicious words:<br>
+                        <div id="suspicious-words-list" style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+                    </div>
+                </div>
+
+                <div id="fact-checks" class="fact-checks hidden">
+                    <h4><i class="fa-solid fa-check-double"></i> Verified Fact Checks</h4>
+                    <ul id="fact-list">
+                        <!-- Dynamically populated -->
+                    </ul>
+                </div>
+                
+                <div class="report-actions" style="margin-top: 1.5rem; text-align: right;">
+                    <button id="report-btn" class="btn" style="background: rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.9rem;">
+                        <i class="fa-solid fa-flag"></i> Report Incorrect Result
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <!-- Recent News -->
+            <section id="recent-news" class="glass list-section">
+                <h2><i class="fa-solid fa-globe"></i> Live Headlines</h2>
+                <ul id="news-list" class="fancy-list">
+                    <li><div class="skeleton-text"></div></li>
+                    <li><div class="skeleton-text"></div></li>
+                    <li><div class="skeleton-text"></div></li>
+                </ul>
+            </section>
+
+            <!-- History -->
+            <section id="history" class="glass list-section">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recent Checks</h2>
+                <ul id="history-list" class="fancy-list">
+                    <li><div class="skeleton-text"></div></li>
+                    <li><div class="skeleton-text"></div></li>
+                    <li><div class="skeleton-text"></div></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

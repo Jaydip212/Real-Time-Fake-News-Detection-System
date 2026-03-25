@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthGuard AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 1rem;
+            width: 350px;
+            box-sizing: border-box;
+        }
+        h2 { margin: 0 0 1rem 0; color: #3b82f6; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+        .glass {
+            background: rgba(16, 24, 39, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .text-preview {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            background: rgba(0,0,0,0.4);
+            padding: 0.5rem;
+            border-radius: 4px;
+            max-height: 80px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        .result-box { text-align: center; }
+        .prediction { font-size: 1.5rem; font-weight: 700; margin: 0.5rem 0; }
+        .pred-fake { color: #ef4444; }
+        .pred-real { color: #10b981; }
+        .pred-warn { color: #f59e0b; }
+        
+        .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-top: 0.5rem; }
+        .progress-fill { height: 100%; transition: width 0.5s; }
+        .fill-red { background: #ef4444; }
+        .fill-green { background: #10b981; }
+        .fill-yellow { background: #f59e0b; }
+        
+        .loading { text-align: center; color: #3b82f6; font-weight: 600; padding: 2rem 0; }
+        .hidden { display: none; }
+        .btn { width: 100%; padding: 0.5rem; background: #3b82f6; color: white; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; }
+        .btn:hover { background: #2563eb; }
+    </style>
+</head>
+<body>
+    <h2>🛡️ TruthGuard AI</h2>
+    
+    <div id="loader" class="loading">Analyzing with AI...</div>
+    
+    <div id="content" class="hidden">
+        <div class="text-preview" id="text-preview"></div>
+        
+        <div class="glass result-box">
+            <span id="verdict-risk" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;"></span>
+            <div id="prediction" class="prediction"></div>
+            <div style="font-size: 0.85rem; color: #9ca3af; display: flex; justify-content: space-between;">
+                <span>Confidence</span> <span id="confidence-val"></span>
+            </div>
+            <div class="progress-bar">
+                <div id="confidence-fill" class="progress-fill"></div>
+            </div>
+            <p id="explanation" style="font-size: 0.85rem; margin-top: 1rem; color: #9ca3af; text-align: left;"></p>
+        </div>
+        
+        <button id="close-btn" class="btn">Close</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TruthGuard AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="logo">
+            <i class="fa-solid fa-chart-pie"></i> Admin <span>Dashboard</span>
+        </div>
+        <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Back to Analyzer</a>
+    </nav>
+
+    <main class="container">
+        
+        <div class="stats-grid">
+            <div class="stat-card glass">
+                <i class="fa-solid fa-satellite-dish stat-icon" style="color: var(--primary)"></i>
+                <div class="stat-info">
+                    <h3 id="total-checks">0</h3>
+                    <p>Total Checks</p>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fa-solid fa-triangle-exclamation stat-icon" style="color: var(--fake-color)"></i>
+                <div class="stat-info">
+                    <h3 id="fake-checks">0</h3>
+                    <p>Fake News Flagged</p>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <i class="fa-solid fa-shield-check stat-icon" style="color: var(--real-color)"></i>
+                <div class="stat-info">
+                    <h3 id="real-checks">0</h3>
+                    <p>Verified Articles</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container glass">
+                <h3>Prediction Distribution</h3>
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container glass">
+                <h3>Daily Traffic (Last 7 Days)</h3>
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <section class="glass" style="margin-top: 2rem; padding: 2rem;">
+            <h2><i class="fa-solid fa-flag"></i> Recent User Reports</h2>
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Time</th>
+                            <th>Input Scanned</th>
+                            <th>AI Said</th>
+                            <th>User Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reports-tbody">
+                        <tr><td colspan="5" style="text-align: center;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
